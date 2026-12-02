@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>1:1 회화 리포트</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B34D6}a:hover{color:#4526AE}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F8; font-family: 'Noto Sans KR', system-ui, sans-serif; color: #191B22; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="height: 64px; flex-shrink: 0; padding: 0 8px 0 16px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 17px; font-weight: 700">1:1 회화 · 검사실 기본 안내</h1>
+<div style="font-size: 12px; color: #5C6170">2026년 8월 12일 · [튜터 이름] · 회화 수업</div>
+</div>
+<a href="Main.dc.html" aria-label="리포트 닫기" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #191B22"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+</header>
+
+<main style="flex: 1; min-height: 0; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+
+<section aria-label="수업 요약" style="background: #FFFFFF; border-radius: 20px; padding: 16px 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="font-size: 12px; color: #5C6170">수업 시간</div>
+<div style="font-size: 18px; font-weight: 700">10분 1초</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; border-left: 1px solid #ECEEF2; border-right: 1px solid #ECEEF2">
+<div style="font-size: 12px; color: #5C6170">말한 문장</div>
+<div style="font-size: 18px; font-weight: 700">28개</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="font-size: 12px; color: #5C6170">말한 단어</div>
+<div style="font-size: 18px; font-weight: 700">242개</div>
+</div>
+</section>
+
+<section aria-labelledby="score-h" style="background: #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="score-h" style="margin: 0; font-size: 13px; font-weight: 500; color: #5C6170">영역별 점수 (100점 만점)</h2>
+<div style="font-size: 28px; font-weight: 700; letter-spacing: -0.5px">76<span style="font-size: 15px; font-weight: 500; color: #5C6170">점</span></div>
+</div>
+<div style="font-size: 13px; color: #5C6170; text-align: right; line-height: 1.5">중급 B1 학습자 평균 79점<br><span style="font-weight: 700; color: #191B22">평균보다 3점 낮아요</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 9px">
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 500">이해력</span>
+<div style="height: 10px; border-radius: 5px; background: #ECEEF2"><div style="width: 85%; height: 10px; border-radius: 5px; background: {{accent}}"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">85</span>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 500">발음</span>
+<div style="height: 10px; border-radius: 5px; background: #ECEEF2"><div style="width: 78%; height: 10px; border-radius: 5px; background: {{accent}}"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">78</span>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 500">정확성</span>
+<div style="height: 10px; border-radius: 5px; background: #ECEEF2"><div style="width: 74%; height: 10px; border-radius: 5px; background: {{accent}}"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">74</span>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 500">표현력</span>
+<div style="height: 10px; border-radius: 5px; background: #ECEEF2"><div style="width: 73%; height: 10px; border-radius: 5px; background: {{accent}}"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">73</span>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 500">유창성</span>
+<div style="height: 10px; border-radius: 5px; background: #ECEEF2"><div style="width: 72%; height: 10px; border-radius: 5px; background: #B54708"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right; color: #B54708">72</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3F4B">유창성이 가장 낮아요. 말을 시작할 때 'uh', 'um'이 자주 나왔어요.</p>
+</section>
+
+<section aria-labelledby="fix-h" style="background: #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="fix-h" style="margin: 0; font-size: 13px; font-weight: 500; color: #5C6170">가장 먼저 고칠 문장</h2>
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<span style="flex-shrink: 0; font-size: 11px; font-weight: 700; color: #B42318; background: #FDECEA; border-radius: 6px; padding: 3px 6px">내 문장</span>
+<span style="font-size: 14px; line-height: 1.5; color: #5C6170; text-decoration: line-through">I don't know what is the meaning of 'keep me in the loop'.</span>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<span style="flex-shrink: 0; font-size: 11px; font-weight: 700; color: #0B6E4F; background: #E4F4EC; border-radius: 6px; padding: 3px 6px">이렇게</span>
+<span style="font-size: 15px; line-height: 1.5; font-weight: 700">I don't know what 'keep me in the loop' means.</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3F4B">문장 속 질문은 '의문사 + 주어 + 동사' 순서로 말해요.</p>
+</section>
+
+</main>
+
+<footer style="flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #ECEEF2; padding: 12px 16px 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px">
+<a href="Reserve.dc.html" style="height: 54px; border-radius: 14px; background: #EEE9FC; color: {{accent}}; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">다음 수업 예약</a>
+<a href="#" style="height: 54px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">AI로 이 문장 복습</a>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B34D6","options":["#5B34D6","#3D5AFE","#0E7A5A"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#5B34D6' };
+  }
+}
+</script>
+</body>
+</html>

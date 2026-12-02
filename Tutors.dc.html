@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>원어민 학습 — 튜터</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B34D6}a:hover{color:#4526AE}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F8; font-family: 'Noto Sans KR', system-ui, sans-serif; color: #191B22; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="flex-shrink: 0; background: #FFFFFF">
+<div style="height: 52px; padding: 0 16px; display: flex; align-items: center"><h1 style="margin: 0; font-size: 20px; font-weight: 700">원어민 학습</h1></div>
+<nav aria-label="원어민 학습 메뉴" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #ECEEF2">
+<a href="Tutors.dc.html" aria-current="page" style="height: 46px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #191B22; text-decoration: none; border-bottom: 2px solid #191B22">튜터</a>
+<a href="Learn.dc.html" style="height: 46px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; color: #5C6170; text-decoration: none; border-bottom: 2px solid transparent">학습</a>
+</nav>
+<div style="padding: 12px 16px 0">
+<label for="tutor-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">튜터 검색</label>
+<div style="height: 44px; border-radius: 12px; background: #F4F5F8; display: flex; align-items: center; gap: 8px; padding: 0 12px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C6170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="tutor-search" type="search" placeholder="이름이나 관심사로 찾기" style="flex: 1; min-width: 0; border: none; background: transparent; font-family: inherit; font-size: 15px; color: #191B22; outline: none">
+</div>
+</div>
+<div style="padding: 10px 16px 12px; display: flex; gap: 6px; overflow: hidden">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="height: 36px; flex-shrink: 0; padding: 0 14px; border-radius: 18px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex-shrink: 0; padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center">
+<div style="font-size: 14px; font-weight: 700">{{countText}}</div>
+<button type="button" role="switch" aria-checked="{{nowChecked}}" onClick="{{toggleNow}}" style="height: 36px; padding: 0 4px; border: none; background: transparent; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 500; color: #191B22">
+지금 가능만
+<span style="width: 40px; height: 24px; border-radius: 12px; background: {{switchBg}}; position: relative; display: block"><span style="position: absolute; top: 3px; left: {{knobLeft}}; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF; display: block"></span></span>
+</button>
+</div>
+
+<main style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{tutors}}" as="t" hint-placeholder-count="4">
+<a href="#" style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; text-decoration: none; color: #191B22">
+<span aria-hidden="true" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: #E9E3FB; color: #5B34D6; font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.initial}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 6px">
+<span style="font-size: 16px; font-weight: 700">{{t.name}}</span>
+<span style="font-size: 11px; font-weight: 700; color: #3A3F4B; background: #ECEEF2; border-radius: 6px; padding: 2px 6px">Global</span>
+<span style="margin-left: auto; font-size: 12px; font-weight: 700; color: {{t.stFg}}; background: {{t.stBg}}; border-radius: 6px; padding: 2px 8px">{{t.status}}</span>
+</span>
+<span style="font-size: 13px; color: #5C6170">★ {{t.rating}} (리뷰 {{t.reviews}}) · {{t.career}}</span>
+<span style="font-size: 12px; color: #3A3F4B">{{t.tags}}</span>
+</span>
+</a>
+</sc-for>
+</main>
+
+<nav aria-label="주요 메뉴" style="height: 72px; flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #ECEEF2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>홈</a>
+<a href="Learn.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: {{accent}}; font-size: 11px; font-weight: 700">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2"></path></svg>원어민 학습</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>AI 학습</a>
+<a href="Report.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M9 13h6M9 17h4"></path></svg>리포트</a>
+<a href="Tickets.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"></path></svg>MY</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B34D6","options":["#5B34D6","#3D5AFE","#0E7A5A"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: '전체', nowOnly: false };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#5B34D6';
+    const all = [
+      { initial: 'J', name: 'Janica', now: true, rating: '4.9', reviews: '59', career: '3년 경력', tags: ['프리토킹', '아이엘츠', '주니어'] },
+      { initial: 'J', name: 'Jee Ann', now: true, rating: '5.0', reviews: '230', career: '15년 경력', tags: ['비즈니스', '아이엘츠', '토플'] },
+      { initial: 'R', name: 'Ronna', now: true, rating: '5.0', reviews: '114', career: '3년 경력', tags: ['아이엘츠', '프리토킹', '비즈니스'] },
+      { initial: 'J', name: 'Joy', now: false, rating: '5.0', reviews: '641', career: '8년 경력', tags: ['프리토킹', '발음', '차분한'] },
+      { initial: 'P', name: 'Phillipe', now: false, rating: '5.0', reviews: '1,068', career: '8년 경력', tags: ['프리토킹', 'OPIc', '아이엘츠'] },
+      { initial: 'E', name: 'Ella', now: false, rating: '5.0', reviews: '1,046', career: '2년 경력', tags: ['비즈니스', '토익', '주니어'] }
+    ];
+    const groups = {
+      '전체': null,
+      '프리토킹': ['프리토킹'],
+      '비즈니스': ['비즈니스'],
+      '시험 대비': ['아이엘츠', '토플', '토익', 'OPIc'],
+      '주니어': ['주니어']
+    };
+    const chips = Object.keys(groups).map((k) => {
+      const on = this.state.filter === k;
+      return {
+        label: k,
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#191B22' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#191B22',
+        border: on ? '#191B22' : '#DCDFE6',
+        pick: () => this.setState({ filter: k })
+      };
+    });
+    const g = groups[this.state.filter];
+    const matched = all
+      .filter((t) => !g || t.tags.some((x) => g.indexOf(x) >= 0))
+      .filter((t) => !this.state.nowOnly || t.now);
+    const list = matched
+      .slice(0, 5)
+      .map((t) => Object.assign({}, t, {
+        status: t.now ? '지금 가능' : '예약 가능',
+        stFg: t.now ? '#0B6E4F' : '#3A3F4B',
+        stBg: t.now ? '#E4F4EC' : '#ECEEF2',
+        tags: t.tags.map((x) => '#' + x).join('  ')
+      }));
+    const on = this.state.nowOnly;
+    return {
+      accent,
+      chips,
+      tutors: list,
+      countText: (on ? '지금 수업 가능 ' : '튜터 ') + matched.length + '명',
+      nowChecked: on ? 'true' : 'false',
+      switchBg: on ? accent : '#C9CDD6',
+      knobLeft: on ? '19px' : '3px',
+      toggleNow: () => this.setState({ nowOnly: !on })
+    };
+  }
+}
+</script>
+</body>
+</html>

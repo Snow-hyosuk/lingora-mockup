@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>홈 — 오늘 할 일</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B34D6}a:hover{color:#4526AE}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F8; font-family: 'Noto Sans KR', system-ui, sans-serif; color: #191B22; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="height: 60px; flex-shrink: 0; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: #F4F5F8">
+<div style="font-size: 22px; font-weight: 700; letter-spacing: -0.5px">Lingora</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="학습 언어와 레벨 변경" style="height: 36px; padding: 0 12px; border: 1px solid #DCDFE6; border-radius: 18px; background: #FFFFFF; font-size: 13px; font-weight: 500; color: #191B22; display: flex; align-items: center; gap: 6px; cursor: pointer">EN · 중급 B1<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<a href="Inbox.dc.html" aria-label="알림 3개" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; position: relative; color: #191B22; text-decoration: none">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+<span style="position: absolute; top: 6px; right: 6px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #D92D20; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center">3</span>
+</a>
+</div>
+</header>
+
+<main style="flex: 1; min-height: 0; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 10px">
+
+<section aria-labelledby="next-title" style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; font-weight: 500; color: #5C6170">다음 수업</div>
+<h2 id="next-title" style="margin: 0; font-size: 19px; font-weight: 700">예약된 수업이 없어요</h2>
+<div style="font-size: 13px; color: #5C6170">365올패스 Standard · 잔여 24회 · 2027.01.11까지</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="#" style="height: 56px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span style="font-size: 15px; font-weight: 700">바로 수업하기</span>
+<span style="font-size: 11px; font-weight: 500; opacity: 0.9">지금 가능 튜터 15명</span>
+</a>
+<a href="Reserve.dc.html" style="height: 56px; border-radius: 14px; background: #EEE9FC; color: {{accent}}; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">예약하기</a>
+</div>
+</section>
+
+<section aria-labelledby="course-title" style="background: #FFFFFF; border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="course-title" style="margin: 0; font-size: 13px; font-weight: 500; color: #5C6170">이어서 학습 · 자유로운 여행 영어</h2>
+<span style="font-size: 13px; font-weight: 700; color: #191B22">0 / 12</span>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #ECEEF2" role="img" aria-label="코스 진도 0%"><div style="width: 2%; height: 6px; border-radius: 3px; background: {{accent}}"></div></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #EEE9FC; color: {{accent}}; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 16px; font-weight: 700">여행 계획</div>
+<div style="font-size: 13px; color: #5C6170">동명사 주어 · Traveling broadens ~</div>
+</div>
+<a href="CourseTopics.dc.html" aria-label="코스 전체 토픽 보기" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #5C6170"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+<section aria-labelledby="review-title" style="background: #FFFFFF; border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="review-title" style="margin: 0; font-size: 13px; font-weight: 500; color: #5C6170">지난 수업 복습 · 8월 12일 검사실 기본 안내</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 500">Because I don't know <span style="display: inline-block; min-width: 88px; border-bottom: 2px solid {{accent}}"> </span> 'keep me in the loop'.</p>
+<a href="#" style="height: 48px; border-radius: 14px; border: 1px solid #DCDFE6; color: #191B22; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>
+AI 튜터와 5분 복습</a>
+</section>
+
+<section aria-label="프로모션" style="height: 72px; flex-shrink: 0; box-sizing: border-box; border-radius: 20px; background: #EEE9FC; padding: 12px 16px 12px 20px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 11px; font-weight: 700; color: {{accent}}">[프로모션 라벨]</div>
+<div style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">[프로모션 제목]</div>
+<div style="font-size: 12px; color: #3A3F4B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">[기간 · 혜택 한 줄]</div>
+</div>
+<a href="#" aria-label="프로모션 자세히 보기" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; background: #FFFFFF; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+</section>
+
+<section aria-labelledby="pick-title" style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
+<h2 id="pick-title" style="margin: 0; font-size: 16px; font-weight: 700">맞춤 추천 <span style="font-size: 12px; font-weight: 500; color: #5C6170">관심사·학습 목적 기반</span></h2>
+<a href="CourseChange.dc.html" style="font-size: 13px; font-weight: 500; padding: 6px 0">더 보기</a>
+</div>
+<div style="display: flex; gap: 8px; overflow: hidden">
+<a href="CourseDetailScene.dc.html" style="width: 175px; flex-shrink: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #191B22">
+<span style="font-size: 11px; font-weight: 700; color: {{accent}}">장면 · 여행 영어</span>
+<span style="font-size: 14px; font-weight: 700">여행 영어 · 공항</span>
+<span style="font-size: 12px; color: #5C6170">A1–B1 · 토픽 7개</span>
+</a>
+<a href="TopicVideo.dc.html" style="width: 175px; flex-shrink: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #191B22">
+<span style="font-size: 11px; font-weight: 700; color: {{accent}}">영상 · 비즈니스 목적</span>
+<span style="font-size: 14px; font-weight: 700">계획 세우고 해결하기</span>
+<span style="font-size: 12px; color: #5C6170">자습 3분 + 회화 20분</span>
+</a>
+</div>
+</section>
+
+</main>
+
+<nav aria-label="주요 메뉴" style="height: 72px; flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #ECEEF2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: {{accent}}; font-size: 11px; font-weight: 700">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>홈</a>
+<a href="Learn.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2"></path></svg>원어민 학습</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>AI 학습</a>
+<a href="Report.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M9 13h6M9 17h4"></path></svg>리포트</a>
+<a href="Tickets.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5C6170; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"></path></svg>MY</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B34D6","options":["#5B34D6","#3D5AFE","#0E7A5A"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#5B34D6' };
+  }
+}
+</script>
+</body>
+</html>

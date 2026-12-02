@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>코스 변경 — 코스 목록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B34D6}a:hover{color:#4526AE}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F8; font-family: 'Noto Sans KR', system-ui, sans-serif; color: #191B22; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="flex-shrink: 0; background: #FFFFFF">
+<div style="height: 56px; padding: 0 8px; display: flex; align-items: center; gap: 4px">
+<a href="Learn.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #191B22"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin: 0; font-size: 17px; font-weight: 700">코스 변경</h1>
+<span style="margin-left: auto; margin-right: 8px; font-size: 12px; font-weight: 700; color: #3A3F4B; background: #ECEEF2; border-radius: 6px; padding: 3px 8px">영어</span>
+</div>
+<div style="margin: 0 16px 12px; padding: 10px 14px; border-radius: 14px; background: #F7F5FE; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<div style="font-size: 12px; color: #5C6170">지금 수강 중 · 기본 과정</div>
+<div style="font-size: 15px; font-weight: 700">자유로운 여행 영어</div>
+</div>
+<div style="font-size: 12px; color: #5C6170; text-align: right; flex-shrink: 0">B1 중급<br>0 / 12 진행</div>
+</div>
+<div role="tablist" aria-label="수업 형식" style="margin: 0 16px; padding: 3px; border-radius: 12px; background: #ECEEF2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{formats}}" as="f" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{f.sel}}" onClick="{{f.pick}}" style="height: 40px; border: none; border-radius: 10px; background: {{f.bg}}; color: {{f.fg}}; box-shadow: {{f.shadow}}; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{f.icon}}"></path></svg>
+<span>{{f.label}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 8px 20px 2px; font-size: 12px; line-height: 1.5; color: #5C6170">{{fmtDesc}}</p>
+<div role="tablist" aria-label="{{subLabel}}" style="display: flex; align-items: stretch; padding: 0 8px; overflow-x: auto; border-bottom: 1px solid #ECEEF2">
+<sc-for list="{{subs}}" as="a" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{a.sel}}" onClick="{{a.pick}}" style="height: 44px; flex-shrink: 0; border: none; border-bottom: 2px solid {{a.line}}; background: #FFFFFF; color: {{a.fg}}; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; padding: 0 10px">{{a.label}}</button>
+</sc-for>
+</div>
+</header>
+
+<main style="flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column">
+
+<sc-if value="{{isGeneral}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 4px; font-size: 12px; line-height: 1.5; color: #5C6170">레벨이 오를수록 같은 주제를 더 깊게 다시 배우는 순서형 과정이에요.</p>
+<sc-for list="{{ladder}}" as="lv" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden">
+<button type="button" onClick="{{lv.toggle}}" aria-expanded="{{lv.expanded}}" style="width: 100%; min-height: 48px; padding: 0 14px; border: none; background: {{lv.headBg}}; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left">
+<span style="width: 34px; flex-shrink: 0; font-size: 14px; font-weight: 700; color: {{lv.codeFg}}">{{lv.code}}</span>
+<span style="flex: 1; font-size: 14px; font-weight: 700; color: #191B22">{{lv.name}}</span>
+<sc-if value="{{lv.mine}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: {{accent}}; background: #EEE9FC; border-radius: 6px; padding: 2px 6px">내 레벨</span></sc-if>
+<span style="font-size: 12px; color: #5C6170">{{lv.count}}</span>
+</button>
+<sc-if value="{{lv.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{lv.courses}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 56px; padding: 8px 14px 8px 58px; border: none; border-top: 1px solid #F0F1F4; background: {{c.bg}}; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 12px; color: #5C6170">{{c.meta}}</span>
+</span>
+<sc-if value="{{c.current}}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; font-size: 11px; font-weight: 700; color: #FFFFFF; background: {{accent}}; border-radius: 6px; padding: 2px 6px">수강 중</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isInterest}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 0">
+<div style="padding: 0 20px; display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 12px; color: #3A3F4B; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; display: block"></span>가입 때 고른 내 관심사</span>
+<a href="#" style="font-size: 12px; font-weight: 500; padding: 8px 0">관심사 수정</a>
+</div>
+<div role="group" aria-label="관심사" style="padding: 0 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{interests}}" as="i" hint-placeholder-count="12">
+<button type="button" onClick="{{i.pick}}" aria-pressed="{{i.pressed}}" aria-label="{{i.aria}}" style="height: 40px; padding: 0 3px; border-radius: 10px; border: 1px solid {{i.border}}; background: {{i.bg}}; color: {{i.fg}}; font-size: 12px; font-weight: 700; letter-spacing: -0.4px; white-space: nowrap; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px">
+<sc-if value="{{i.mine}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 7px; height: 7px; flex-shrink: 0; border-radius: 4px; background: {{i.dot}}; display: block"></span></sc-if>
+<span>{{i.label}}</span>
+</button>
+</sc-for>
+</div>
+<div style="padding: 0 20px; font-size: 13px; color: #5C6170">{{interestTitle}} · 레벨 순</div>
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+<sc-for list="{{interestCourses}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 56px; padding: 8px 14px; border: none; border-bottom: 1px solid #F0F1F4; background: {{c.bg}}; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span style="width: 46px; flex-shrink: 0; font-size: 12px; font-weight: 700; color: #5C6170">{{c.code}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 12px; color: #5C6170">{{c.meta}}</span>
+</span>
+<sc-if value="{{c.mine}}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; font-size: 11px; font-weight: 700; color: {{accent}}; background: #EEE9FC; border-radius: 6px; padding: 2px 6px">내 레벨</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isTest}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 0">
+<div role="group" aria-label="시험" style="padding: 0 16px; display: flex; gap: 6px">
+<sc-for list="{{exams}}" as="e" hint-placeholder-count="3">
+<button type="button" onClick="{{e.pick}}" aria-pressed="{{e.pressed}}" style="height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid {{e.border}}; background: {{e.bg}}; color: {{e.fg}}; font-size: 14px; font-weight: 700; cursor: pointer">{{e.label}}</button>
+</sc-for>
+</div>
+<div style="padding: 0 20px; font-size: 13px; color: #5C6170">목표 등급을 골라 시작해요</div>
+<div style="margin: 0 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{examCourses}}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="padding: 12px 14px; border: 2px solid {{c.border}}; border-radius: 14px; background: #FFFFFF; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px">
+<span style="min-width: 56px; height: 40px; padding: 0 8px; box-sizing: border-box; border-radius: 10px; background: #FDF0E1; color: #7A3A00; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.grade}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 12px; color: #5C6170">{{c.meta}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isJob}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 0">
+<div role="group" aria-label="직무 분야" style="padding: 0 16px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{jobGroups}}" as="g" hint-placeholder-count="9">
+<button type="button" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid {{g.border}}; background: {{g.bg}}; color: {{g.fg}}; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer">{{g.label}}</button>
+</sc-for>
+</div>
+<div style="padding: 0 20px; font-size: 13px; color: #5C6170">{{jobNote}}</div>
+<sc-if value="{{isPublicGroup}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{psTracks}}" as="tr" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden">
+<button type="button" onClick="{{tr.toggle}}" aria-expanded="{{tr.expanded}}" style="width: 100%; min-height: 54px; padding: 8px 14px; border: none; background: {{tr.headBg}}; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left">
+<span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; background: #EEE9FC; color: {{accent}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{tr.no}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{tr.name}}</span>
+<span style="font-size: 12px; color: #5C6170">코스 6개 · 48토픽 · A2~B2</span>
+</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C6170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tr.chev}}"></path></svg>
+</button>
+<sc-if value="{{tr.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{tr.courses}}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 52px; padding: 8px 14px 8px 50px; border: none; border-top: 1px solid #F0F1F4; background: {{c.bg}}; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 12px; color: #5C6170">{{c.meta}}</span>
+</span>
+<span style="flex-shrink: 0; font-size: 11px; font-weight: 700; color: #3A3F4B; background: #ECEEF2; border-radius: 6px; padding: 2px 6px">{{c.lvl}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{notPublicGroup}}" hint-placeholder-val="{{ true }}">
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+<sc-for list="{{jobCourses}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 52px; padding: 8px 14px; border: none; border-bottom: 1px solid #F0F1F4; background: {{c.bg}}; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 12px; color: #5C6170">{{c.meta}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isCustom}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px">
+<sc-if value="{{noInd}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0 4px; font-size: 12px; line-height: 1.5; color: #5C6170">산업 전문 지식이 필요한 직무 과정이에요. 산업을 먼저 고르세요.</p>
+<div role="group" aria-label="산업" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{industries}}" as="d" hint-placeholder-count="16">
+<button type="button" onClick="{{d.pick}}" style="min-height: 48px; padding: 6px 12px; border: 1px solid #E4E6EB; border-radius: 12px; background: #FFFFFF; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: #191B22; letter-spacing: -0.3px">{{d.label}}</span>
+<sc-if value="{{d.soon}}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; font-size: 10px; font-weight: 700; color: #5C6170; background: #ECEEF2; border-radius: 6px; padding: 2px 5px">준비 중</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasInd}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{backInd}}" style="align-self: flex-start; height: 36px; padding: 0 4px; border: none; background: transparent; color: {{accent}}; font-size: 13px; font-weight: 700; cursor: pointer">← 산업 전체</button>
+<div style="padding: 0 4px; font-size: 15px; font-weight: 700">{{indTitle}}</div>
+<div style="background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+<sc-for list="{{indCourses}}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 52px; padding: 8px 14px; border: none; border-bottom: 1px solid #F0F1F4; background: {{c.bg}}; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 12px; color: #5C6170">{{c.meta}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isScene}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px">
+<p style="margin: 0 4px; font-size: 12px; line-height: 1.5; color: #5C6170">{{sceneNote}}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{sceneCourses}}" as="c" hint-placeholder-count="10">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 76px; padding: 10px 12px; border: 2px solid {{c.border}}; border-radius: 14px; background: #FFFFFF; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #E3EEFB; color: #1F4E79; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM21 16l-5-5-8 8M9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 11px; color: #5C6170">토픽 {{c.count}}개 · {{c.range}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isVideo}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px">
+<p style="margin: 0 4px; font-size: 12px; line-height: 1.5; color: #5C6170">{{videoNote}}</p>
+<sc-for list="{{videoCourses}}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="padding: 10px 12px; border: 2px solid {{c.border}}; border-radius: 14px; background: #FFFFFF; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 72px; height: 48px; flex-shrink: 0; border-radius: 10px; background: #1F2230; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 700; color: #5C6170">{{c.cat}}</span>
+<span style="font-size: 14px; font-weight: 700; color: #191B22">{{c.title}}</span>
+<span style="font-size: 12px; color: #5C6170">{{c.meta}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{hasPick}}" hint-placeholder-val="{{ false }}">
+<footer style="flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #ECEEF2; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px"><span style="color: #5C6170">자유로운 여행 영어</span> → <span style="font-weight: 700">{{pickTitle}}</span></div>
+<a href="{{pickHref}}" style="height: 54px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">배울 토픽 확인하고 변경하기</a>
+</footer>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B34D6","options":["#5B34D6","#3D5AFE","#0E7A5A"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fmt: 'dialog', axis: 'general', sceneCat: 'life', videoCat: 'meet', open: 'B1', interest: '여행·라이프스타일', exam: 'OPIc', pick: null };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#5B34D6';
+    const s = this.state;
+    const pickBg = (id) => (s.pick === id ? '#F7F5FE' : '#FFFFFF');
+    const pickFn = (id, title, href) => () => this.setState({ pick: id, pickTitle: title, pickHref: href || 'CourseDetail.dc.html' });
+
+    const ICON = { dialog: 'M4 5h16v11H9l-5 4z', scene: 'M3 5h18v14H3zM21 16l-5-5-8 8M9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3', video: 'M3 5h18v14H3zM10 9l5 3-5 3z' };
+    const fmtKeys = [['dialog', '대화문'], ['scene', '장면'], ['video', '영상']];
+    const formats = fmtKeys.map((f) => {
+      const on = s.fmt === f[0];
+      return { label: f[1], icon: ICON[f[0]], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#191B22' : '#5C6170', shadow: on ? '0 1px 3px rgba(17,18,23,0.12)' : 'none', pick: () => this.setState({ fmt: f[0], pick: null }) };
+    });
+    const DESC = {
+      dialog: '대화문을 보며 회화 수업 20분 · 학습 목표에 맞춰 코스를 골라요',
+      scene: '그림 4장을 보며 회화 수업 20분 · 상황 하나가 코스 하나예요',
+      video: '영상 자습 3분 → 튜터에게 수업 요청 → 회화 수업 20분'
+    };
+    const SUBS = {
+      dialog: [['general', '기본 과정'], ['interest', '관심사'], ['job', '직무'], ['test', '시험 대비'], ['custom', 'Customized']],
+      scene: [['life', '생활 영어'], ['biz', '비즈니스 영어'], ['travel', '여행 영어']],
+      video: [['meet', '만남·인사'], ['plan', '약속·일정'], ['help', '부탁·도움'], ['emotion', '감정·관계'], ['opinion', '의견·결정'], ['story', '이야기·정보'], ['convo', '대화 이어가기']]
+    };
+    const curSub = s.fmt === 'dialog' ? s.axis : (s.fmt === 'scene' ? s.sceneCat : s.videoCat);
+    const subs = SUBS[s.fmt].map((a) => {
+      const on = curSub === a[0];
+      const key = s.fmt === 'dialog' ? 'axis' : (s.fmt === 'scene' ? 'sceneCat' : 'videoCat');
+      return { label: a[1], sel: on ? 'true' : 'false', line: on ? '#191B22' : 'transparent', fg: on ? '#191B22' : '#5C6170', pick: () => this.setState({ [key]: a[0], pick: null }) };
+    });
+
+    const b1 = [
+      { id: 'g-work', title: '직장 생활 시작하기', meta: '토픽 [N]개' },
+      { id: 'g-travel', title: '자유로운 여행 영어', meta: 'A2 여행 준비 영어에서 이어지는 과정 · 토픽 12개', current: true },
+      { id: 'g-society', title: '사회를 말하다', meta: '토픽 [N]개' },
+      { id: 'g-career', title: '진로와 미래 설계', meta: '토픽 [N]개' },
+      { id: 'g-culture', title: '문화와 가치관 탐구', meta: '토픽 [N]개' }
+    ];
+    const levelDefs = [
+      ['A1', '입문'], ['A2', '초급'], ['B1', '중급'], ['B2', '중고급'], ['C1', '고급'], ['C2', '최고급']
+    ];
+    const ladder = levelDefs.map((l) => {
+      const open = s.open === l[0];
+      const mine = l[0] === 'B1';
+      const courses = l[0] === 'B1' ? b1 : [{ id: 'g-' + l[0], title: '[' + l[0] + ' 코스 이름]', meta: '토픽 [N]개' }];
+      return {
+        code: l[0], name: l[1], mine, open,
+        expanded: open ? 'true' : 'false',
+        count: (l[0] === 'B1' ? '코스 5개' : '코스 [N]개'),
+        headBg: open ? '#FAFAFC' : '#FFFFFF',
+        codeFg: mine ? accent : '#5C6170',
+        toggle: () => this.setState({ open: open ? null : l[0] }),
+        courses: courses.map((c) => Object.assign({}, c, {
+          current: !!c.current,
+          pressed: s.pick === c.id ? 'true' : 'false',
+          bg: pickBg(c.id),
+          pick: c.current ? () => this.setState({ pick: null }) : pickFn(c.id, c.title)
+        }))
+      };
+    });
+
+    const allInterests = ['비즈니스·실무', '커리어·자기계발', '여행·라이프스타일', '문화·엔터', '라이프·취미', '관계·소통', '음식·먹거리', '건강·웰니스', '스포츠·팬덤', '테크·디지털', '사회·환경', '교육·학습'];
+    const myInterests = ['여행·라이프스타일', '테크·디지털'];
+    const interestKeys = myInterests.concat(allInterests.filter((k) => myInterests.indexOf(k) < 0));
+    const interests = interestKeys.map((k) => {
+      const on = s.interest === k;
+      const mine = myInterests.indexOf(k) >= 0;
+      return {
+        label: k, mine,
+        aria: mine ? k + ', 내 관심사' : k,
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#191B22' : (mine ? '#F7F5FE' : '#FFFFFF'),
+        fg: on ? '#FFFFFF' : '#191B22',
+        border: on ? '#191B22' : (mine ? '#C9B8FF' : '#DCDFE6'),
+        dot: on ? '#C9B8FF' : accent,
+        pick: () => this.setState({ interest: k, pick: null })
+      };
+    });
+    const baseInterest = [['A2', false], ['B1', true], ['B2', false], ['C1', false]].map((x) => ({
+      code: x[0], title: '[' + s.interest + ' ' + x[0] + ' 코스]', meta: '토픽 약 10개', mine: x[1]
+    }));
+    const interestList = baseInterest;
+    const interestCourses = interestList.map((c, i) => {
+      const id = 'i-' + s.interest + i;
+      return Object.assign({}, c, { pressed: s.pick === id ? 'true' : 'false', bg: pickBg(id), pick: pickFn(id, c.title, c.href) });
+    });
+
+    const examKeys = ['OPIc', 'IELTS', 'SPA'];
+    const exams = examKeys.map((k) => {
+      const on = s.exam === k;
+      return { label: k, pressed: on ? 'true' : 'false', bg: on ? '#191B22' : '#FFFFFF', fg: on ? '#FFFFFF' : '#191B22', border: on ? '#191B22' : '#DCDFE6', pick: () => this.setState({ exam: k, pick: null }) };
+    });
+    const grades = { OPIc: ['IM1–2', 'IH', 'AL'], IELTS: ['[밴드]', '[밴드]', '[밴드]'], SPA: ['[등급]', '[등급]', '[등급]'] };
+    const examCourses = grades[s.exam].map((g, i) => {
+      const id = 't-' + s.exam + i;
+      const title = (s.exam === 'OPIc' && i === 0) ? '최신 경향 OPIc 모의 시험' : '[' + s.exam + ' 코스 이름]';
+      return { grade: g, title, meta: '[유형 학습 · 모의고사 N회]', pressed: s.pick === id ? 'true' : 'false', border: s.pick === id ? accent : '#FFFFFF', pick: pickFn(id, title) };
+    });
+
+    const SCENE_DATA = {
+      life: [['음식·카페', 9], ['집·이웃', 8], ['쇼핑', 9], ['생활 서비스', 8], ['건강·병원', 7], ['모임', 8], ['여가', 10]],
+      biz: [['[비즈니스 상황 1]', '[N]'], ['[비즈니스 상황 2]', '[N]']],
+      travel: [['공항', 7], ['숙소', 7], ['교통', 9]]
+    };
+    const sceneLabel = { life: '생활 영어', biz: '비즈니스 영어', travel: '여행 영어' }[s.sceneCat];
+    const sceneCourses = SCENE_DATA[s.sceneCat].map((x, i) => {
+      const id = 's-' + s.sceneCat + i;
+      return { title: x[0], count: x[1], range: s.sceneCat === 'biz' ? '[레벨]' : 'A1–B1', pressed: s.pick === id ? 'true' : 'false', border: s.pick === id ? accent : '#FFFFFF', pick: pickFn(id, sceneLabel + ' · ' + x[0], 'CourseDetailScene.dc.html') };
+    });
+    const VIDEO_FN = {
+      meet: [['F01', '인사하기', '만나거나 헤어질 때 인사한다', false], ['F02', '안부·상태 묻기', '상대의 근황이나 상태를 묻는다', false], ['F03', '안부 답하기', '내 근황이나 상태를 답한다', true]],
+      plan: [['F04', '초대·제안하기', '함께 무언가 하자고 한다', false], ['F05', '수락하기', '제안·부탁·지시를 받아들인다', true], ['F06', '거절하기', '제안이나 부탁을 거절한다', true], ['F07', '늦음·일정 알리기', '늦거나 일정이 바뀐 사정을 알린다', false]],
+      help: [['F08', '부탁·요청하기', '상대에게 무언가 해 달라고 한다', false], ['F09', '지시·재촉하기', '하라고 시키거나 서두르게 한다', false], ['F10', '도움 제안하기', '먼저 도와주겠다고 한다', false], ['F11', '감사하기', '받은 도움에 고마움을 전한다', false], ['F12', '감사·칭찬에 답하기', '고마움이나 칭찬을 받는다', true]],
+      emotion: [['F13', '사과하기', '내 잘못을 인정하고 사과한다', false], ['F14', '사과 받아 주기', '사과를 받고 넘어간다', true], ['F15', '안심시키기', '걱정할 일이 없다고 말해 준다', true], ['F16', '위로·공감하기', '상대의 힘든 마음에 공감한다', true], ['F17', '칭찬하기', '상대나 결과를 칭찬한다', false], ['F18', '격려하기', '해 보라고 응원한다', false], ['F19', '기쁨·감탄 표현하기', '기쁘거나 좋다고 감탄한다', false], ['F20', '놀람 표현하기', '뜻밖의 말이나 일에 놀란다', true], ['F21', '불만·짜증 표현하기', '상대나 상황 때문에 불편한 마음을 드러낸다', false], ['F22', '감정 털어놓기', '걱정·후회·당황 같은 내 감정을 꺼낸다', false]],
+      opinion: [['F23', '의견 말하기', '평가하거나 판단한다', false], ['F24', '동의하기', '상대 말에 동의한다', true], ['F25', '반대·반박하기', '상대 말과 다르게 본다', false], ['F26', '이유 대기', '내 생각이나 선택의 이유를 댄다', false], ['F27', '추천·조언하기', '상대에게 무엇을 하라고 권한다', false], ['F28', '결정하기', '선택지 중 하나로 정한다', false], ['F29', '경고·주의 주기', '조심하라고 알린다', false]],
+      story: [['F30', '소식·상황 전하기', '새 소식이나 지금 상황을 알린다', false], ['F31', '경험 이야기하기', '있었던 일과 그때의 느낌을 이야기한다', false], ['F32', '설명·예시 들기', '사실·방법·배경을 설명하거나 예를 든다', false], ['F33', '결심·계획 밝히기', '앞으로 하겠다는 마음이나 계획을 밝힌다', false]],
+      convo: [['F34', '묻기·되묻기', '정보를 묻거나 뜻을 다시 확인한다', false]]
+    };
+    const videoLabel = { meet: '만남·인사', plan: '약속·일정', help: '부탁·도움', emotion: '감정·관계', opinion: '의견·결정', story: '이야기·정보', convo: '대화 이어가기' }[s.videoCat];
+    const videoData = VIDEO_FN[s.videoCat].map((f) => ({ cat: f[0] + (f[3] ? ' · 뒷말 (상대 말에 이어서)' : ''), title: f[1], meta: f[2] + ' · 대상별 토픽 [N]개' }));
+    const videoCourses = videoData.map((c, i) => {
+      const id = 'v-' + s.videoCat + i;
+      return Object.assign({}, c, { pressed: s.pick === id ? 'true' : 'false', border: s.pick === id ? accent : '#FFFFFF', pick: pickFn(id, c.title, 'CourseDetailVideo.dc.html') });
+    });
+
+    const JOB_GROUPS = [
+      ['office', '일반 사무', ['해외영업·고객관리', '마케팅·브랜드', '구매·소싱', 'SCM·물류·무역', '생산·제조기술', '품질·인증·규제', 'R&D·엔지니어링', 'IT·디지털', '재무·회계·IR', '인사·HRD', '경영기획·법무', '국제협력·대외협력']],
+      ['hotel', '호텔', ['프런트데스크', '컨시어지·벨', '식음료 서비스', '하우스키핑·객실 관리', '예약', '연회·MICE']],
+      ['retail', '리테일', ['매장 판매·접객', '계산·고객 서비스', '매장 관리자']],
+      ['dutyfree', '면세점', ['매장 판매·접객', '결제·카운터·인도', '고객 안내·서비스 데스크']],
+      ['airport', '공항·항공', ['체크인·탑승 수속', '게이트·환승 서비스', '수하물 서비스', '항공보안직 (승객 보안검색·수하물 개봉검사·출입통제)', '공항 안내 데스크', '객실승무원', '예약·발권 상담', '라운지 서비스']],
+      ['bank', '은행', ['은행 창구', '외환·해외송금', 'PB·자산관리 상담', '대출 상담']],
+      ['hospital', '병원', ['원무·접수·수납', '국제진료 코디네이터', '약사·복약 상담', '재활·물리치료']],
+      ['checkup', '검진센터', ['검진 접수·코디네이터', '검사실', '영상 검사']],
+      ['public', '공공서비스', ['공공서비스 (지자체 민원 응대)']]
+    ];
+    const curGroup = JOB_GROUPS.find((g) => g[0] === (s.jobGroup || 'office'));
+    const jobGroups = JOB_GROUPS.map((g) => {
+      const on = g[0] === curGroup[0];
+      return { label: g[1], pressed: on ? 'true' : 'false', bg: on ? '#191B22' : '#FFFFFF', fg: on ? '#FFFFFF' : '#191B22', border: on ? '#191B22' : '#DCDFE6', pick: () => this.setState({ jobGroup: g[0], pick: null }) };
+    });
+    const isPublic = curGroup[0] === 'public';
+    const jobCourses = curGroup[2].map((name, n) => {
+      const id = 'j-' + curGroup[0] + n;
+      const meta = isPublic ? '상황 단위 과정 · A2~B2 · 트랙당 48편' : '1년 과정 · A2~C1 · 96편 (레벨당 24편)';
+      return { title: name, meta, pressed: s.pick === id ? 'true' : 'false', bg: pickBg(id), pick: pickFn(id, curGroup[1] + ' · ' + name) };
+    });
+    const jobNote = curGroup[1] + ' · ' + (isPublic ? '지자체 민원 응대 · 트랙 6개 · 코스 36개 · 288토픽' : '직무 ' + curGroup[2].length + '개 · 직무 하나가 1년 과정이에요');
+    const PS_LV = ['A2', 'A2', 'A2–B1', 'B1', 'B1–B2', 'B2'];
+    const PS = [
+      ['청사 안내·전화 응대', ['청사 첫 응대', '전화 응대와 연결', '쉬운 말로 안내하기', '거절과 불만 응대', '공지·이메일과 어려운 순간', '해외 손님 맞이와 서비스 리더십']],
+      ['민원 창구', ['민원 창구 첫걸음', '증명서 발급 기초', '전입신고와 인감 업무', '복지 서비스 안내', '까다로운 신청과 민원', '민원 창구 운영 리더십']],
+      ['여권·증명', ['여권 창구 첫걸음', '사진·수수료·수령', '자녀 여권·재발급·분실', '해외 제출용 증명과 외국인 민원', '까다로운 여권 민원', '여권·증명 민원 리더십']],
+      ['가족지원 (다문화가족)', ['가족지원 창구 첫걸음', '혼인·출산·육아 행정 안내', '통역·번역과 동행 지원', '자녀 성장과 학교 생활', '가족 상담과 위기 지원', '다문화가족 사업 운영']],
+      ['관광안내소', ['관광안내소 첫걸음', '길 안내와 교통 정보', '시 축제와 행사 안내', '숙박·음식·맞춤 일정 안내', '관광 불편 접수와 돌발 상황', '관광안내 운영과 협력']],
+      ['외국인 근로자·주민 지원', ['근로자 지원 창구 첫걸음', '생활 규칙과 이웃', '일터 고충 연결', '계절근로자와 농가 지원', '지역 정착과 지역 비자', '외국인 정책 운영과 지역 협력']]
+    ];
+    const psOpen = s.psOpen === undefined ? 0 : s.psOpen;
+    const psTracks = PS.map((t, ti) => {
+      const open = psOpen === ti;
+      return {
+        no: ti + 1, name: t[0], open, expanded: open ? 'true' : 'false',
+        headBg: open ? '#FAFAFC' : '#FFFFFF', chev: open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+        toggle: () => this.setState({ psOpen: open ? null : ti }),
+        courses: t[1].map((title, ci) => {
+          const id = 'ps-' + ti + '-' + ci;
+          return { title, lvl: PS_LV[ci], meta: '코스 ' + (ci + 1) + ' · 토픽 8개 · 160분', pressed: s.pick === id ? 'true' : 'false', bg: pickBg(id), pick: pickFn(id, '공공서비스 · ' + title, 'CourseDetailJob.dc.html') };
+        })
+      };
+    });
+
+    const IND = [
+      ['제약/바이오', false], ['반도체', false], ['방산', false], ['건설·플랜트(EPC)', false], ['뷰티', false], ['패션', true],
+      ['자동차', true], ['화학/에너지', true], ['전자/전기', true], ['철강·금속', true], ['기계·조선', true], ['IT·소프트웨어', true],
+      ['금융', true], ['원자력·발전', true], ['식품', true], ['물류·해운', true]
+    ];
+    const industries = IND.map((d) => ({ label: d[0], soon: d[1], pick: () => this.setState({ customInd: d[0], pick: null }) }));
+    const indCourses = s.customInd ? [1, 2, 3].map((n) => {
+      const id = 'c-' + s.customInd + n;
+      const title = '[' + s.customInd + ' 직무 코스 ' + n + ']';
+      return { title, meta: '1년 과정 · A2~C1 · 96편 (레벨당 24편)', pressed: s.pick === id ? 'true' : 'false', bg: pickBg(id), pick: pickFn(id, title) };
+    }) : [];
+
+    return {
+      accent, formats, subs, ladder, interests, interestCourses, exams, examCourses, jobCourses, jobGroups, jobNote, industries, indCourses, sceneCourses, videoCourses,
+      interestTitle: (myInterests.indexOf(s.interest) >= 0 ? '내 관심사 · ' : '') + s.interest,
+      isCustom: s.fmt === 'dialog' && s.axis === 'custom',
+      psTracks, isPublicGroup: isPublic, notPublicGroup: !isPublic,
+      noInd: !s.customInd,
+      hasInd: !!s.customInd,
+      indTitle: (s.customInd || '') + ' · Customized',
+      backInd: () => this.setState({ customInd: null, pick: null }),
+      isGeneral: s.fmt === 'dialog' && s.axis === 'general',
+      isInterest: s.fmt === 'dialog' && s.axis === 'interest',
+      isTest: s.fmt === 'dialog' && s.axis === 'test',
+      isJob: s.fmt === 'dialog' && s.axis === 'job',
+      isScene: s.fmt === 'scene',
+      isVideo: s.fmt === 'video',
+      fmtDesc: DESC[s.fmt],
+      subLabel: s.fmt === 'dialog' ? '대화문 코스 분류' : (s.fmt === 'scene' ? '장면 코스 분류' : '영상 코스 분류'),
+      sceneNote: sceneLabel + ' · 상황 ' + SCENE_DATA[s.sceneCat].length + '개 · 토픽마다 레벨이 달라요',
+      videoNote: videoLabel + ' · 기능 ' + VIDEO_FN[s.videoCat].length + '개 · 같은 기능도 대상(누구와 말하는지)에 따라 토픽이 나뉘어요',
+      hasPick: !!s.pick,
+      pickTitle: s.pickTitle || '',
+      pickHref: s.pickHref || 'CourseDetail.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>
